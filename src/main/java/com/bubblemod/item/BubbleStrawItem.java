@@ -18,9 +18,9 @@ public class BubbleStrawItem extends Item {
 
     @Override
     public ActionResult use(World world, PlayerEntity user, Hand hand) {
-        if (!world.isClient) {
+        if (!world.isClient()) {
             Vec3d forward = user.getRotationVector();
-            Vec3d spawnPos = user.getPos()
+            Vec3d spawnPos = user.getEntityPos()
                 .add(forward.multiply(2.0))
                 .add(0.0, 0.2, 0.0);
 
@@ -32,7 +32,7 @@ public class BubbleStrawItem extends Item {
             world.playSound(
                 null,
                 user.getBlockPos(),
-                SoundEvents.ENTITY_BUBBLE_POP,
+                SoundEvents.BLOCK_BUBBLE_COLUMN_BUBBLE_POP,
                 SoundCategory.PLAYERS,
                 0.8f,
                 1.2f
