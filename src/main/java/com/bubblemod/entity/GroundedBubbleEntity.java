@@ -48,11 +48,6 @@ public class GroundedBubbleEntity extends Entity {
     }
 
     @Override
-    public boolean isCollidable() {
-        return true;
-    }
-
-    @Override
     protected void readCustomData(ReadView view) {
     }
 
