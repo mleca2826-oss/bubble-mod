@@ -3,10 +3,12 @@ package com.bubblemod.entity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.MovementType;
+import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.storage.ReadView;
+import net.minecraft.storage.WriteView;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.Vec3d;
@@ -34,7 +36,7 @@ public class GroundedBubbleEntity extends Entity {
 
     @Override
     public ActionResult interact(PlayerEntity player, Hand hand) {
-        if (!this.getWorld().isClient && player.startRiding(this)) {
+        if (!this.getEntityWorld().isClient() && player.startRiding(this)) {
             return ActionResult.SUCCESS;
         }
         return ActionResult.PASS;
@@ -51,15 +53,15 @@ public class GroundedBubbleEntity extends Entity {
     }
 
     @Override
-    protected void readCustomDataFromNbt(NbtCompound nbt) {
+    protected void readCustomData(ReadView view) {
     }
 
     @Override
-    protected void writeCustomDataToNbt(NbtCompound nbt) {
+    protected void writeCustomData(WriteView view) {
     }
 
     @Override
-    public boolean damage(ServerWorld world, net.minecraft.entity.damage.DamageSource source, float amount) {
+    public boolean damage(ServerWorld world, DamageSource source, float amount) {
         if (!this.isRemoved()) {
             this.discard();
         }
@@ -68,6 +70,6 @@ public class GroundedBubbleEntity extends Entity {
 
     @Override
     public Vec3d getPassengerRidingPos(Entity passenger) {
-        return this.getPos().add(0.0, 0.45, 0.0);
+        return this.getEntityPos().add(0.0, 0.45, 0.0);
     }
 }
