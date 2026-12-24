@@ -10,7 +10,7 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
 
 public class ModEntities {
-    public static final RegistryKey<EntityType<GroundedBubbleEntity>> GROUNDED_BUBBLE_KEY =
+    public static final RegistryKey<EntityType<?>> GROUNDED_BUBBLE_KEY =
         RegistryKey.of(RegistryKeys.ENTITY_TYPE, Identifier.of(BubbleMod.MOD_ID, "grounded_bubble"));
 
     public static final EntityType<GroundedBubbleEntity> GROUNDED_BUBBLE = Registry.register(
