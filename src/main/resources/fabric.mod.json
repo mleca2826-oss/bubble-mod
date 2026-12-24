@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "bubblemod",
+  "version": "${version}",
+  "name": "Bubble Mod",
+  "description": "Grounded bubbles, 1-2 seater mechanics, custom 3D models, and 3-bubble cargo trains.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.bubblemod.BubbleMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
